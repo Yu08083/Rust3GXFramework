@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "tools/*", "plugins/*", "tests/plugin", "tests/azahar/game"]
+default-members = ["crates/r3f", "tools/cargo-3gx"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.100"
+license = "0BSD"
+
+[workspace.dependencies]
+r3f = { path = "crates/r3f" }
+
+[profile.dev]
+panic = "abort"
+opt-level = 1
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"

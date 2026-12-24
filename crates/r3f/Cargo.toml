@@ -1,0 +1,7 @@
+[package]
+name = "r3f"
+description = "Rust で 3GX プラグインを書くためのフレームワーク"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "r3f-test-plugin"
+version = "1.2.3"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "r3f-test-plugin"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+r3f = { workspace = true }
