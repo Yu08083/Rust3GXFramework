@@ -70,6 +70,11 @@ def mash(seed):
         console.run_frames(20)
     assert not console.game.is_locked, (seed, "ゲームが止まったまま")
     console.run_frames(5)
+    if color_count(console, (224, 224, 224), (260, 0, 400, 24)) > 100:
+        has_guide = HOME + "Guide/説明.txt" in console.sd.names()
+        open_tool(console, TOOL_SPEED + int(has_guide))
+        close_menu(console)
+        console.run_frames(5)
     assert still_part(console) == original, (seed, "画面が元に戻っていない")
     loops = console.read_word(GAME_HEAP)
     console.run_frames(5)

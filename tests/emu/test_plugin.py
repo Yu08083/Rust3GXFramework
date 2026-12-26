@@ -429,7 +429,7 @@ def test_panic_stops_only_the_plugin():
         assert title == "R3F plugin error" and message in body, body
         assert console.contents() == before, "メニューの絵が残っている"
         assert all(console.read_word(screen.fill) == 0x0100_0000 for screen in SCREENS)
-        assert "tests/plugin/src/main.rs" in body or index == EXHAUST
+        assert "tests/plugin/src/main.rs" in body.replace("\\", "/") or index == EXHAUST, body
         loops = console.read_word(GAME_HEAP)
         console.run_frames(10)
         assert console.read_word(GAME_HEAP) > loops, "ゲームが続いていない"
