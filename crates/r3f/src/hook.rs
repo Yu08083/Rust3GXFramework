@@ -67,9 +67,7 @@ impl<F: Function> Hook<F> {
         for (index, word) in code.iter().enumerate() {
             unsafe { start.add(index).write_volatile(*word) };
         }
-        let size = size_of_val(code) as u32;
-        svc::flush_data_cache(start as usize as u32, size);
-        svc::invalidate_instruction_cache(start as usize as u32, size);
+        svc::sync_code();
     }
 }
 

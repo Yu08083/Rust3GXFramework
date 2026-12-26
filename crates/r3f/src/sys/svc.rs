@@ -147,14 +147,11 @@ pub fn physical_address(address: u32) -> u32 {
     output[0]
 }
 
-pub fn flush_data_cache(address: u32, size: u32) {
+pub fn sync_code() {
     if !is_emulator() {
-        unsafe { call::<0x91>([address, size, 0, 0, 0, 0]) };
+        unsafe { call::<0x92>([0; 6]) };
     }
-}
-
-pub fn invalidate_instruction_cache(address: u32, size: u32) {
-    unsafe { call::<0x93>([address, size, 0, 0, 0, 0]) };
+    unsafe { call::<0x94>([0; 6]) };
 }
 
 pub fn make_memory_writable() -> Result<()> {

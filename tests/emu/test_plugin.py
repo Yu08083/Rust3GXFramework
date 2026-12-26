@@ -170,11 +170,9 @@ def test_code_is_written_while_the_game_is_stopped_and_caches_are_synced():
     choose(console, HALF_DAMAGE)
     console.record.calls.clear()
     close_menu(console)
-    calls = [(call, arguments) for call, arguments, thread in console.record.calls if thread == "plugin"]
-    order = [call for call, _ in calls if call in (0x91, 0x93, 0xB3)]
-    assert order == [0xB3, 0x91, 0x93, 0xB3, 0x91, 0x93, 0xB3], [hex(call) for call in order]
-    flushed = [arguments[:2] for call, arguments in calls if call == 0x93]
-    assert flushed[1] == [DAMAGE, 8]
+    calls = [call for call, _, thread in console.record.calls if thread == "plugin"]
+    order = [call for call in calls if call in (0x92, 0x94, 0xB3)]
+    assert order == [0xB3, 0x92, 0x94, 0xB3, 0x92, 0x94, 0xB3], [hex(call) for call in order]
 
 
 def test_patches_restore_themselves():

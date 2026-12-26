@@ -112,9 +112,7 @@ impl Probe {
         for (index, word) in entry.iter().chain(rest).enumerate() {
             unsafe { start.add(index).write_volatile(*word) };
         }
-        let size = size_of::<Code>() as u32;
-        svc::flush_data_cache(self.code.start(), size);
-        svc::invalidate_instruction_cache(self.code.start(), size);
+        svc::sync_code();
     }
 
     fn hit(&'static self, registers: &mut Registers) {

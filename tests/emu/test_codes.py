@@ -81,17 +81,17 @@ def test_codes_run_every_frame_while_on():
 def test_changed_instructions_come_back():
     console = with_codes()
     original = console.read_words(WALL_CHECK, 2)
+    console.record.calls.clear()
     switch(console, WALLS)
     assert console.read_words(WALL_CHECK, 2) == [0xE3A00000, 0xE12FFF1E]
     assert console.call(WALL_CHECK, []) == 0
-    synced = [arguments[:2] for call, arguments, thread in console.record.calls if call == 0x93]
-    assert [WALL_CHECK, 8] in synced, "命令キャッシュをそろえていない"
-    count = len(synced)
+    sync_count = lambda: sum(call == 0x94 for call, _, _ in console.record.calls)
+    assert sync_count() == 2, "コードの初期化と命令の書き換えで同期していない"
     console.run_frames(10)
-    calls = [call for call, _, _ in console.record.calls if call == 0x93]
-    assert len(calls) == count, "変わっていないのに、書き直している"
+    assert sync_count() == 2, "変わっていないのに、書き直している"
     switch(console, WALLS)
     assert console.read_words(WALL_CHECK, 2) == original
+    assert sync_count() == 3, "命令を元に戻したときに同期していない"
 
 
 def test_a_code_and_a_cheat_cannot_change_the_same_place():

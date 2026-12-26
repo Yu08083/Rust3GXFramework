@@ -630,10 +630,10 @@ class Console:
         assert address & ~0xFFF == CONFIG
         return (CONFIG_PHYSICAL | address & 0xFFF,)
 
-    def _svc_91(self, *_):
+    def _svc_92(self, *_):
         return ()
 
-    def _svc_93(self, *_):
+    def _svc_94(self, *_):
         return ()
 
     def _svc_b3(self, process, operation, lock, predicate, *_):

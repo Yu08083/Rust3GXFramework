@@ -75,7 +75,7 @@ def test_instructions_are_edited_safely():
     console.press("A")
     retype(console, 8, "E3A00007")
     assert console.read_word(WALL_CHECK) == 0xE3A00007
-    assert any(call == 0x93 for call, _, _ in console.record.calls), "命令キャッシュをそろえていない"
+    assert any(call == 0x94 for call, _, _ in console.record.calls), "命令キャッシュをそろえていない"
     close_menu(console)
     assert console.call(WALL_CHECK, []) == 7
 

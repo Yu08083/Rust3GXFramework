@@ -79,10 +79,7 @@ impl Code {
     }
 
     fn sync(&mut self) {
-        let lines = &self.section.lines;
-        let (address, size) = (lines.as_ptr() as usize as u32, size_of_val(&lines[..]) as u32);
-        svc::flush_data_cache(address, size);
-        svc::invalidate_instruction_cache(address, size);
+        svc::sync_code();
         self.is_synced = true;
     }
 

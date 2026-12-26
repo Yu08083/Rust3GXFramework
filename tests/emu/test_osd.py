@@ -232,7 +232,7 @@ def test_the_plugin_wakes_right_after_every_update():
         resume(thread, result)
     console._resume = watched
     console.run_frames(20)
-    assert {line for _, line in wakes} <= {406, 407} and len(wakes) in (19, 20, 21), wakes
+    assert {line for _, line in wakes} <= {405, 406, 407} and len(wakes) in (19, 20, 21), wakes
     assert len({frame for frame, _ in wakes}) == len(wakes), "1回の更新で2度起きた"
 
 

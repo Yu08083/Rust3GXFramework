@@ -170,9 +170,7 @@ fn write_code(address: u32, words: &[u32]) {
     for (word, address) in words.iter().zip((address..).step_by(4)) {
         write(address, *word);
     }
-    let size = words.len() as u32 * 4;
-    svc::flush_data_cache(address, size);
-    svc::invalidate_instruction_cache(address, size);
+    svc::sync_code();
 }
 
 #[cfg(test)]
