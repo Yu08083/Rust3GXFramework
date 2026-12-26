@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "cargo-3gx"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "game"
@@ -12,11 +12,11 @@ version = "0.0.0"
 
 [[package]]
 name = "r3f"
-version = "0.3.0"
+version = "0.3.1"
 
 [[package]]
 name = "r3f-plugin"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "r3f",
 ]

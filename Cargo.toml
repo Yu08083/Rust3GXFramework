@@ -4,7 +4,7 @@ members = ["crates/*", "tools/*", "plugins/*", "tests/plugin", "tests/azahar/gam
 default-members = ["crates/r3f", "tools/cargo-3gx"]
 
 [workspace.package]
-version = "0.3.0"
+version = "0.3.1"
 edition = "2024"
 rust-version = "1.100"
 license = "0BSD"
